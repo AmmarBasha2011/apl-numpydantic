@@ -1,6 +1,6 @@
 """مولّد تلقائياً — مكتبة numpydantic لـ APL.
 
-مكتبة numpydantic للغة APL.
+مكتبة numpydantic — مكتبة numpydantic للغة APL للغة APL.
 
 كل الأسماء وُلّدت آلياً من معرّفات الحزمة الحقيقية numpydantic، وتُرجم كل اسم إلى مسار
 Python كامل. كل عنصر يشير إلى كائن Python حقيقي في الحزمة.
@@ -11,29 +11,57 @@ import re
 NUMPYDANTIC_FUNCS = {
     "نومبيدانتيك_أنواع_ND_اري_نوع": "numpydantic.types.NDArrayType",
     "نومبيدانتيك_انوتاتيون_ND_اري_ستشيما": "numpydantic.annotation.NDArraySchema",
+    "نومبيدانتيك_ستشيما_جلب_فاليدات_ينتيرفاك": "numpydantic.schema.get_validate_interface",
     "نومبيدانتيك_ستشيما_قائمة_من_ليستس_ستشيما": "numpydantic.schema.list_of_lists_schema",
     "نومبيدانتيك_ستشيما_ماك_جسون_ستشيما": "numpydantic.schema.make_json_schema",
-    "نومبيدانتيك_ستشيما_ماك_كور_ستشيما": "numpydantic.schema.make_core_schema",
-    "نومبيدانتيك_ستشيما_ماك_نداري_جسون_ستشيما": "numpydantic.schema.make_ndarray_json_schema",
     "نومبيدانتيك_سيرياليزاتيون_جسونيز_اري": "numpydantic.serialization.jsonize_array",
     "نومبيدانتيك_سيرياليزاتيون_ريلاتيف_مسار": "numpydantic.serialization.relative_path",
-    "نومبيدانتيك_شاب_شاب_شاب": "numpydantic.shape.shape.Shape",
-    "نومبيدانتيك_فاليداتيون_اري_جلب_فاليدات_ينتيرفاك": "numpydantic.validation.array.get_validate_interface",
-    "نومبيدانتيك_فاليداتيون_اري_فاليدات_اري": "numpydantic.validation.array.validate_array",
     "نومبيدانتيك_فاليداتيون_دتيب_فاليدات_دتيب": "numpydantic.validation.dtype.validate_dtype",
     "نومبيدانتيك_فاليداتيون_دتيب_هل_اتحاد": "numpydantic.validation.dtype.is_union",
+    "نومبيدانتيك_فاليداتيون_شاب_شاب": "numpydantic.validation.shape.Shape",
+    "نومبيدانتيك_فاليداتيون_شاب_شاب_ميتا": "numpydantic.validation.shape.ShapeMeta",
+    "نومبيدانتيك_فاليداتيون_شاب_فاليدات_شاب_يكسبريسيون": "numpydantic.validation.shape.validate_shape_expression",
+    "نومبيدانتيك_فيندور_نبتيبينج_أساس_ميتا_كلاسيس_برينتابل_ميتا": "numpydantic.vendor.nptyping.base_meta_classes.PrintableMeta",
+    "نومبيدانتيك_فيندور_نبتيبينج_أساس_ميتا_كلاسيس_سوبسكريبتابل_ميتا": "numpydantic.vendor.nptyping.base_meta_classes.SubscriptableMeta",
+    "نومبيدانتيك_فيندور_نبتيبينج_أساس_ميتا_كلاسيس_فينال_ميتا": "numpydantic.vendor.nptyping.base_meta_classes.FinalMeta",
+    "نومبيدانتيك_فيندور_نبتيبينج_أساس_ميتا_كلاسيس_كومبارابل_حسب_ارجس_ميتا": "numpydantic.vendor.nptyping.base_meta_classes.ComparableByArgsMeta",
+    "نومبيدانتيك_فيندور_نبتيبينج_أساس_ميتا_كلاسيس_كونتينير_ميتا": "numpydantic.vendor.nptyping.base_meta_classes.ContainerMeta",
+    "نومبيدانتيك_فيندور_نبتيبينج_أساس_ميتا_كلاسيس_ميب_تشيكابل_ميتا": "numpydantic.vendor.nptyping.base_meta_classes.MaybeCheckableMeta",
+    "نومبيدانتيك_فيندور_نبتيبينج_أساس_ميتا_كلاسيس_ينكونستروكتابل_ميتا": "numpydantic.vendor.nptyping.base_meta_classes.InconstructableMeta",
+    "نومبيدانتيك_فيندور_نبتيبينج_خطأ_NP_تيبينج_خطأ": "numpydantic.vendor.nptyping.error.NPTypingError",
+    "نومبيدانتيك_فيندور_نبتيبينج_خطأ_ديبيندينسي_خطأ": "numpydantic.vendor.nptyping.error.DependencyError",
+    "نومبيدانتيك_فيندور_نبتيبينج_خطأ_ينفاليد_D_نوع_خطأ": "numpydantic.vendor.nptyping.error.InvalidDTypeError",
+    "نومبيدانتيك_فيندور_نبتيبينج_خطأ_ينفاليد_ارجومينتس_خطأ": "numpydantic.vendor.nptyping.error.InvalidArgumentsError",
+    "نومبيدانتيك_فيندور_نبتيبينج_خطأ_ينفاليد_ستروكتور_خطأ": "numpydantic.vendor.nptyping.error.InvalidStructureError",
+    "نومبيدانتيك_فيندور_نبتيبينج_خطأ_ينفاليد_شاب_خطأ": "numpydantic.vendor.nptyping.error.InvalidShapeError",
+    "نومبيدانتيك_فيندور_نبتيبينج_ستروكتور_ستروكتور": "numpydantic.vendor.nptyping.structure.Structure",
+    "نومبيدانتيك_فيندور_نبتيبينج_ستروكتور_ستروكتور_جلب_أنواع": "numpydantic.vendor.nptyping.structure.Structure.get_types",
+    "نومبيدانتيك_فيندور_نبتيبينج_ستروكتور_ستروكتور_جلب_ناميس": "numpydantic.vendor.nptyping.structure.Structure.get_names",
+    "نومبيدانتيك_فيندور_نبتيبينج_ستروكتور_ستروكتور_جلب_نوع": "numpydantic.vendor.nptyping.structure.Structure.get_type",
+    "نومبيدانتيك_فيندور_نبتيبينج_ستروكتور_ستروكتور_ميتا": "numpydantic.vendor.nptyping.structure.StructureMeta",
+    "نومبيدانتيك_فيندور_نبتيبينج_ستروكتور_ستروكتور_يملك_ويلدكارد": "numpydantic.vendor.nptyping.structure.Structure.has_wildcard",
+    "نومبيدانتيك_فيندور_نبتيبينج_ستروكتور_يكسبريسيون_إنشاء_اسم_إلى_نوع_قاموس": "numpydantic.vendor.nptyping.structure_expression.create_name_to_type_dict",
+    "نومبيدانتيك_فيندور_نبتيبينج_ستروكتور_يكسبريسيون_تشيك_ستروكتور": "numpydantic.vendor.nptyping.structure_expression.check_structure",
+    "نومبيدانتيك_فيندور_نبتيبينج_ستروكتور_يكسبريسيون_تشيك_نوع_اسم": "numpydantic.vendor.nptyping.structure_expression.check_type_name",
+    "نومبيدانتيك_فيندور_نبتيبينج_ستروكتور_يكسبريسيون_تشيك_نوع_ناميس": "numpydantic.vendor.nptyping.structure_expression.check_type_names",
+    "نومبيدانتيك_فيندور_نبتيبينج_ستروكتور_يكسبريسيون_فاليدات_ستروكتور_يكسبريسيون": "numpydantic.vendor.nptyping.structure_expression.validate_structure_expression",
+    "نومبيدانتيك_فيندور_نبتيبينج_ستروكتور_يكسبريسيون_نورماليز_ستروكتور_يكسبريسيون": "numpydantic.vendor.nptyping.structure_expression.normalize_structure_expression",
+    "نومبيدانتيك_فيندور_نبتيبينج_شاب_شاب": "numpydantic.vendor.nptyping.shape.Shape",
+    "نومبيدانتيك_فيندور_نبتيبينج_شاب_شاب_ميتا": "numpydantic.vendor.nptyping.shape.ShapeMeta",
+    "نومبيدانتيك_فيندور_نبتيبينج_شاب_يكسبريسيون_احذف_لابيلس": "numpydantic.vendor.nptyping.shape_expression.remove_labels",
+    "نومبيدانتيك_فيندور_نبتيبينج_شاب_يكسبريسيون_جلب_ديمينسيونس": "numpydantic.vendor.nptyping.shape_expression.get_dimensions",
+    "نومبيدانتيك_فيندور_نبتيبينج_شاب_يكسبريسيون_فاليدات_شاب_يكسبريسيون": "numpydantic.vendor.nptyping.shape_expression.validate_shape_expression",
+    "نومبيدانتيك_فيندور_نبتيبينج_شاب_يكسبريسيون_نورماليز_شاب_يكسبريسيون": "numpydantic.vendor.nptyping.shape_expression.normalize_shape_expression",
+    "نومبيدانتيك_فيندور_نبتيبينج_نبتيبينج_نوع_NP_تيبينج_نوع": "numpydantic.vendor.nptyping.nptyping_type.NPTypingType",
     "نومبيدانتيك_نداري_ND_اري": "numpydantic.ndarray.NDArray",
-    "نومبيدانتيك_نداري_ND_اري_الياس": "numpydantic.ndarray.NDArrayAlias",
+    "نومبيدانتيك_نداري_ND_اري_ميتا": "numpydantic.ndarray.NDArrayMeta",
     "نومبيدانتيك_يكسيبتيونس_تو_كثير_مطابقات_خطأ": "numpydantic.exceptions.TooManyMatchesError",
     "نومبيدانتيك_يكسيبتيونس_دتيب_خطأ": "numpydantic.exceptions.DtypeError",
     "نومبيدانتيك_يكسيبتيونس_شاب_خطأ": "numpydantic.exceptions.ShapeError",
     "نومبيدانتيك_يكسيبتيونس_طابق_خطأ": "numpydantic.exceptions.MatchError",
     "نومبيدانتيك_يكسيبتيونس_مارك_ميسماتش_خطأ": "numpydantic.exceptions.MarkMismatchError",
     "نومبيدانتيك_يكسيبتيونس_نو_طابق_خطأ": "numpydantic.exceptions.NoMatchError",
-    "نومبيدانتيك_يكسيبتيونس_يكسبريسيون_خطأ": "numpydantic.exceptions.ExpressionError",
     "نومبيدانتيك_يكسيبتيونس_ينتيرفاك_خطأ": "numpydantic.exceptions.InterfaceError",
-    "نومبيدانتيك_يكسيبتيونس_ينفاليد_دتيب_يكسبريسيون_خطأ": "numpydantic.exceptions.InvalidDtypeExpressionError",
-    "نومبيدانتيك_يكسيبتيونس_ينفاليد_شاب_يكسبريسيون_خطأ": "numpydantic.exceptions.InvalidShapeExpressionError",
     "نومبيدانتيك_ينتيرفاك_تيبينج_كونستروكتور_سبيك": "numpydantic.interface.typing.ConstructorSpec",
     "نومبيدانتيك_ينتيرفاك_تيبينج_ينتيرفاك_تيبينج": "numpydantic.interface.typing.InterfaceTyping",
     "نومبيدانتيك_ينتيرفاك_تيبينج_ينتيرفاك_تيبينج_يميت_كونستروكتور_ساورك": "numpydantic.interface.typing.InterfaceTyping.emit_constructor_source",
@@ -60,9 +88,9 @@ NUMPYDANTIC_FUNCS = {
     "نومبيدانتيك_ينتيرفاك_زار_زار_ينتيرفاك": "numpydantic.interface.zarr.ZarrInterface",
     "نومبيدانتيك_ينتيرفاك_زار_زار_ينتيرفاك_إلى_جسون": "numpydantic.interface.zarr.ZarrInterface.to_json",
     "نومبيدانتيك_ينتيرفاك_زار_زار_ينتيرفاك_تشيك": "numpydantic.interface.zarr.ZarrInterface.check",
+    "نومبيدانتيك_ينتيرفاك_زار_زار_ينتيرفاك_جلب_دتيب": "numpydantic.interface.zarr.ZarrInterface.get_dtype",
     "نومبيدانتيك_ينتيرفاك_زار_زار_ينتيرفاك_قبل_فاليداتيون": "numpydantic.interface.zarr.ZarrInterface.before_validation",
     "نومبيدانتيك_ينتيرفاك_زار_زار_ينتيرفاك_ينابليد": "numpydantic.interface.zarr.ZarrInterface.enabled",
-    "نومبيدانتيك_ينتيرفاك_زار_هيكسديجيست": "numpydantic.interface.zarr.hexdigest",
     "نومبيدانتيك_ينتيرفاك_فيديو_فيديو_بروكسي": "numpydantic.interface.video.VideoProxy",
     "نومبيدانتيك_ينتيرفاك_فيديو_فيديو_بروكسي_أغلق": "numpydantic.interface.video.VideoProxy.close",
     "نومبيدانتيك_ينتيرفاك_فيديو_فيديو_بروكسي_بروكسي_فور": "numpydantic.interface.video.VideoProxy.proxy_for",
@@ -140,18 +168,19 @@ NUMPYDANTIC_FUNCS = {
 
 NUMPYDANTIC_CONSTS = {
     "نومبيدانتيك_ستشيما_TYPE_تشيكينج": "numpydantic.schema.TYPE_CHECKING",
-    "نومبيدانتيك_فاليداتيون_اري_تيبيفارس_KEY": "numpydantic.validation.array.TYPEVARS_KEY",
+    "نومبيدانتيك_فيندور_نبتيبينج_ستروكتور_يكسبريسيون_TYPE_تشيكينج": "numpydantic.vendor.nptyping.structure_expression.TYPE_CHECKING",
+    "نومبيدانتيك_فيندور_نبتيبينج_شاب_يكسبريسيون_TYPE_تشيكينج": "numpydantic.vendor.nptyping.shape_expression.TYPE_CHECKING",
     "نومبيدانتيك_نداري_TYPE_تشيكينج": "numpydantic.ndarray.TYPE_CHECKING",
     "نومبيدانتيك_ينتيرفاك_نومبي_ينابليد": "numpydantic.interface.numpy.ENABLED",
     "نومبيدانتيك_ينتيرفاك_ينتيرفاك_TYPE_تشيكينج": "numpydantic.interface.interface.TYPE_CHECKING",
 }
 
-IMPORT_MODULES = ['numpydantic', 'numpydantic.annotation', 'numpydantic.exceptions', 'numpydantic.interface.dask', 'numpydantic.interface.hdf5', 'numpydantic.interface.interface', 'numpydantic.interface.numpy', 'numpydantic.interface.typing', 'numpydantic.interface.video', 'numpydantic.interface.zarr', 'numpydantic.ndarray', 'numpydantic.schema', 'numpydantic.serialization', 'numpydantic.shape.shape', 'numpydantic.types', 'numpydantic.validation.array', 'numpydantic.validation.dtype']
+IMPORT_MODULES = ['numpydantic', 'numpydantic.annotation', 'numpydantic.exceptions', 'numpydantic.interface.dask', 'numpydantic.interface.hdf5', 'numpydantic.interface.interface', 'numpydantic.interface.numpy', 'numpydantic.interface.typing', 'numpydantic.interface.video', 'numpydantic.interface.zarr', 'numpydantic.ndarray', 'numpydantic.schema', 'numpydantic.serialization', 'numpydantic.types', 'numpydantic.validation.dtype', 'numpydantic.validation.shape', 'numpydantic.vendor.nptyping.assert_isinstance', 'numpydantic.vendor.nptyping.base_meta_classes', 'numpydantic.vendor.nptyping.error', 'numpydantic.vendor.nptyping.nptyping_type', 'numpydantic.vendor.nptyping.shape', 'numpydantic.vendor.nptyping.shape_expression', 'numpydantic.vendor.nptyping.structure', 'numpydantic.vendor.nptyping.structure_expression']
 IMPORT_CHECK = r"(?<![\w.])(?:numpydantic)\."
 IMPORT_STATEMENT = "import " + ", ".join(IMPORT_MODULES)
 
 NUMPYDANTIC_HELP = [
-    "# numpydantic - مكتبة numpydantic للغة APL",
+    "# numpydantic - مكتبة numpydantic — مكتبة numpydantic للغة APL للغة APL",
 ]
 
 _NUMPYDANTIC_TOKEN = re.compile(
