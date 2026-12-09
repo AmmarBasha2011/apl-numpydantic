@@ -1,20 +1,20 @@
 {
-  "name": "numpydantic",
-  "package": "numpydantic",
-  "version": "1.0.0",
-  "title": "مكتبة numpydantic — مكتبة numpydantic للغة APL للغة APL",
-  "description": "مكتبة numpydantic للغة APL. كلمات عربية للغة APL تلف حزمة numpydantic.",
-  "entry": "numpydantic_funcs.py",
-  "license": "PSF-2.0",
-  "python": ">=3.9",
-  "requires": [
-    "numpydantic"
-  ],
-  "libraries": [],
-  "keywords": [
-    "apl",
-    "arabic",
-    "numpydantic"
-  ],
-  "homepage": "https://github.com/AmmarBasha2011/apl-numpydantic"
+ "name": "numpydantic",
+ "package": "numpydantic",
+ "version": "1.0.0",
+ "title": "مكتبة numpydantic للغة APL",
+ "description": "مكتبة numpydantic للغة APL. كلمات عربية للغة APL تلف حزمة numpydantic.",
+ "entry": "numpydantic_funcs.py",
+ "license": "PSF-2.0",
+ "python": ">=3.9",
+ "requires": [
+  "numpydantic"
+ ],
+ "libraries": [],
+ "keywords": [
+  "apl",
+  "arabic",
+  "numpydantic"
+ ],
+ "homepage": "https://github.com/AmmarBasha2011/apl-numpydantic"
 }
